@@ -1,102 +1,62 @@
-# Assignment 3: Araç Kullanan Ajan için Pekiştirmeli Öğrenme (Mac + VS Code)
+# Assignment 3: Reinforcement Learning for a Tool-Using Agent
 
-Öğrenci no / veritabanı seed'i: **2026776081**
-Model: `Qwen/Qwen2.5-0.5B-Instruct` + LoRA (PEFT), REINFORCE + hareketli ortalama baseline.
-Colab gerekmez. Her şey tek bir Python programında (`assignment3.py`) çalışır. Program Mac'in GPU'sunu (MPS) otomatik kullanır.
+**Student ID / database seed:** 2026776081
+**Model:** `Qwen/Qwen2.5-0.5B-Instruct` + LoRA (PEFT), trained with REINFORCE and a moving-average baseline.
 
-## Klasördekiler
+An agent answers questions about a fictional university by calling two database tools. Generation, evaluation and training all run in one Python program (`assignment3.py`) on CUDA, Apple Silicon (MPS) or CPU.
 
-| Dosya | Ne işe yarar |
+## Results (20 test questions, greedy decoding)
+
+| Metric | Before | After |
+|---|---|---|
+| Answer accuracy | 30.0% | **95.0%** |
+| Average tool calls | 1.95 | 2.95 |
+| Invalid tool requests | 0.0% | 0.0% |
+| Mean reward | 0.20 | 0.80 |
+
+A first run without demonstrations in the prompt collapsed to an "answer immediately" policy (5% → 0%). Its results are in `outputs_v1/`.
+
+## Setup
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Requires Python 3.10+ and `transformers>=4.56`. The model (~1 GB) is downloaded from Hugging Face on the first run; no login is needed.
+
+## Run
+
+```bash
+python assignment3.py --quick --out outputs_quick   # smoke test: 3 updates, 5 test questions
+python assignment3.py                               # full run: 100 updates (~20-45 min on a MacBook)
+```
+
+Defaults: `--batch-size 8 --lr 2e-5 --temperature 0.8 --baseline-beta 0.9`. Use `--device cpu` if MPS fails, or `--gen-batch-size 4` if memory is low.
+
+## Design
+
+- **Database:** 10 faculty, 10 courses and 5 projects, generated with `random.Random(2026776081)`. Records link to each other only by ID (`instructor_id`, `lead_id`, `teaches_course_id`), so many questions are multi-hop: `search` → `read_record(C..)` → `read_record(F..)` → `answer`.
+- **Tools:** `search(query)` returns up to 5 lines of `ID | short description`, ranked by keyword overlap. `read_record(id)` returns the full record as JSON.
+- **Questions:** 120 questions from 14 templates, shuffled with the seed; 30 for training and 20 for testing.
+- **Request format:** One line per turn: `search("...")`, `read_record("ID")` or `answer("...")`. A request is invalid if no line matches, the argument is empty, or the ID does not exist. At most 4 tool calls (invalid ones included), then one final turn for `answer(...)`.
+- **Reward:** +1 for a correct answer, 0 for a wrong one, −0.05 per tool call. An answer is correct if it contains the normalized reference and has at most 15 words.
+- **REINFORCE:**
+  1. Episodes are sampled without gradients (temperature 0.8).
+  2. The same token sequence is passed through the model again with gradients.
+  3. The loss `−(R − b) · Σ log π(token)` is summed over assistant-generated tokens only; prompt, question and tool outputs are masked out.
+  4. The baseline is updated as `b ← 0.9·b + 0.1·mean_reward`.
+  5. Training runs 100 AdamW updates with gradient clipping at 1.0, on LoRA parameters only (r=16, α=32, 8.8M trainable).
+
+## Files
+
+| Path | Contents |
 |---|---|
-| `assignment3.py` | Ödevin tamamı: veritabanı, araçlar, sorular, ilk değerlendirme, REINFORCE eğitimi, son değerlendirme, rapor |
-| `requirements.txt` | Gerekli Python paketleri |
-| `.vscode/launch.json` | VS Code "Run and Debug" menüsü için hazır iki ayar: hızlı test ve tam çalıştırma |
-| `.vscode/settings.json` | VS Code'un `.venv` ortamını otomatik seçmesini sağlar |
-
-## Kurulum (bir kez yapılır)
-
-1. **Python 3.11 veya 3.12 kur.** Terminalde `python3 --version` yaz. Sürüm 3.10'dan eskiyse python.org'dan macOS installer'ı indir ya da `brew install python@3.12` çalıştır.
-2. **VS Code eklentisi:** Extensions bölümünden Microsoft'un **Python** eklentisini kur.
-3. **Klasörü aç:** VS Code'da *File → Open Folder…* menüsünden bu `assignment3` klasörünü seç.
-4. **Sanal ortamı kur:** VS Code'da *Terminal → New Terminal* aç ve şunları çalıştır:
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   pip install --upgrade pip
-   pip install -r requirements.txt
-   ```
-5. Sağ alttaki Python sürümüne tıkla ve `.venv` yorumlayıcısını seç. `Cmd+Shift+P` ile *Python: Select Interpreter* komutunu da kullanabilirsin.
-
-İlk çalıştırmada model Hugging Face'ten otomatik indirilir. Yaklaşık 1 GB'tır, giriş yapman gerekmez. Sonraki çalıştırmalarda önbellekten (`~/.cache/huggingface`) yüklenir.
-
-## Çalıştırma
-
-**Önce hızlı test (2–3 dk).** Her şeyin çalıştığını kontrol etmek için:
-```bash
-python assignment3.py --quick --out outputs_quick
-```
-
-**Sonra tam ödev (100 güncelleme):**
-```bash
-python assignment3.py
-```
-Terminal yerine VS Code'un sol tarafındaki **Run and Debug** (▷) menüsünden "Assignment 3 - FULL run" ayarını seçip yeşil oka da basabilirsin.
-
-Süre tahmini: M5 MacBook Air'de toplam yaklaşık 20–45 dakika. Bunun büyük kısmını eğitim döngüsü alır. Çalışırken bilgisayar uyumasın: kapağı açık tut ya da terminalde `caffeinate -i python assignment3.py` kullan. Air'de fan olmadığı için ısınınca biraz yavaşlayabilir, bu normal.
-
-Kullanışlı seçenekler:
-```bash
-python assignment3.py --batch-size 4 --lr 5e-5 --temperature 0.8   # varsayılanlar
-python assignment3.py --device cpu                                   # MPS sorun çıkarırsa
-python assignment3.py --gen-batch-size 4                             # bellek azsa
-```
-
-## Çıktılar (`outputs/` klasörü)
-
-| Dosya | Ödevdeki karşılığı |
-|---|---|
-| `database.json`, `questions.json` | Kısım 1: 10 öğretim üyesi, 10 ders, 5 proje; 30 eğitim + 20 test sorusu ve referans cevaplar |
-| `eval_before.json` | Kısım 2: eğitim öncesi doğruluk, ortalama araç çağrısı, geçersiz istek yüzdesi ve tüm diyaloglar |
-| `training_log.csv` / `.jsonl`, `training_curves.png`, `training_samples.jsonl` | Kısım 3: eğitim logları ve grafikler |
-| `final_lora_adapter/` | Kısım 3: kaydedilmiş son LoRA adaptörü |
-| `eval_after.json`, `comparison.json`, `report.md` | Kısım 4: karşılaştırma tablosu, bir başarılı ve bir başarısız örnek |
-
-`report.md` dosyasının sonunda bir **Explanation** bölümü var. Orayı, kendi çıkan sonuçlarına bakarak kendi cümlelerinle doldurman gerekiyor (aşağıda ipuçları var).
-
-## Tasarım özeti (raporda anlatmak için)
-
-**Veritabanı.** `random.Random(2026776081)` ile üretilir. Dersler hocayı yalnızca `instructor_id` ile, projeler lideri `lead_id` ile tutar. Hoca kayıtlarında da `teaches_course_id` vardır. Bu yüzden *"Which department does the instructor of Machine Learning belong to?"* gibi sorular çok adımlıdır: `search` → `read_record(C..)` → `read_record(F..)` → `answer`.
-
-**Araçlar.**
-- `search(query)`: anahtar kelimeleri tüm alanlarda arar. İsim, başlık veya ders kodundaki eşleşmeler 2 kat puan alır. En fazla 5 sonuç döner, her sonuç `ID | kısa açıklama` biçimindedir.
-- `read_record(id)`: kaydın tamamını JSON olarak döndürür.
-
-**İstek formatı.** Model her turda tek bir satır yazar: `search("...")`, `read_record("ID")` veya `answer("...")`. Bu kalıba uymayan satır, boş argüman ya da var olmayan ID **geçersiz istek** sayılır. Geçersiz istekler de araç çağrısı limitine (4) ve −0.05 cezasına dahildir. Hiç sonuç bulamayan bir arama ise geçerli sayılır. 4 çağrıdan sonra modelin tek bir hakkı kalır ve bu turda `answer(...)` yazması gerekir.
-
-**Ödül.** Doğru cevap için +1, yanlış için 0. Her araç çağrısı için −0.05 düşülür. Cevap, normalize edilmiş referans cevabı içeriyorsa ve en fazla 15 kelimeyse doğru sayılır.
-
-**REINFORCE.**
-1. Etkileşimler gradyan tutulmadan üretilir (`torch.no_grad`, sıcaklık 0.8 ile örnekleme).
-2. Aynı token dizisi gradyanlarla tekrar modelden geçirilir ve log-olasılıklar yeniden hesaplanır.
-3. Kayıp yalnızca **asistanın ürettiği token'lar** üzerinden hesaplanır. Bunun için bir maske kullanılır: sistem mesajı, soru ve araç cevapları maskede 0'dır.
-4. Kayıp: `loss = −(R − b) · Σ log π(token)`.
-5. Baseline şöyle güncellenir: `b ← 0.9·b + 0.1·ortalama_ödül`.
-6. AdamW ile 100 güncelleme yapılır, gradyan normu 1.0'da kırpılır ve yalnızca LoRA parametreleri eğitilir.
-
-Log-olasılıklar örneklemedeki sıcaklıkla aynı şekilde (`logits / T`) hesaplanır. Böylece gradyan, örnekleme yapılan politikanın doğru gradyanı olur.
-
-**Değerlendirme.** Eğitim öncesinde ve sonrasında aynı ayarlar kullanılır: greedy decoding, tur başına en fazla 64 token. LoRA'nın B matrisleri başlangıçta sıfır olduğu için eğitim öncesi değerlendirme, saf temel modelle aynı sonucu verir.
-
-## Explanation bölümü için ipuçları
-
-- 20 test sorusunda 1 soru %5 eder. Küçük değişimler gürültü olabilir, bunu belirt.
-- Araç kullanımında ne değişti? Daha az geçersiz istek veya daha az/çok çağrı olabilir. Ödüldeki −0.05 ceza modeli daha az çağrı yapmaya iter. Bu, çok adımlı sorularda erken (yanlış) cevap vermeye yol açabilir.
-- Başarılı örnek neden çalıştı? Örneğin model ID zincirini doğru takip etmiştir.
-- Başarısız örnek neden başarısız oldu? Format hatası, yanlış ID, tek adımda durup tahmin etme veya limitin dolması gibi nedenler olabilir.
-- Sınırlamalar: 0.5B'lik küçük model, yalnızca 30 eğitim sorusu, 100 gürültülü güncelleme, seyrek ödül ve KL cezası olmaması. Ödev metni de iyileşmenin garanti olmadığını söylüyor.
-
-## Sorun giderme
-
-- **`MPS backend out of memory`** hatası alırsan `--gen-batch-size 4` veya `--batch-size 2` ile çalıştır, diğer uygulamaları kapat.
-- **`TypeError ... dtype`** hatası alırsan `pip install -U transformers` çalıştır (4.56 veya üstü gerekir).
-- **Model indirilemiyorsa** internet bağlantını kontrol et. Gerekirse `huggingface-cli login` ile giriş yap; bu model için normalde gerekmez.
+| `assignment3.py` | Complete program |
+| `outputs/database.json`, `questions.json` | Database, training and test questions |
+| `outputs/eval_before.json`, `eval_after.json` | Metrics and all test dialogues before/after training |
+| `outputs/training_log.csv`, `.jsonl`, `training_samples.jsonl`, `training_curves.png` | Training logs and curves |
+| `outputs/final_lora_adapter/` | Final LoRA adapter |
+| `outputs/comparison.json`, `report.md` | Before/after comparison, one successful and one failed interaction |
+| `outputs_v1/` | First (collapsed) run |
