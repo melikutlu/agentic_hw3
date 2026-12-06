@@ -1,0 +1,24 @@
+{
+  "before": {
+    "n": 20,
+    "accuracy": 0.05,
+    "avg_tool_calls": 3.9,
+    "invalid_request_pct": 45.26315789473684,
+    "invalid_requests": 43,
+    "total_tool_requests": 95,
+    "answered_pct": 15.0,
+    "mean_reward": -0.14500000000000002,
+    "seconds": 36.1
+  },
+  "after": {
+    "n": 20,
+    "accuracy": 0.0,
+    "avg_tool_calls": 0.0,
+    "invalid_request_pct": 0.0,
+    "invalid_requests": 0,
+    "total_tool_requests": 0,
+    "answered_pct": 100.0,
+    "mean_reward": 0.0,
+    "seconds": 3.2
+  }
+}

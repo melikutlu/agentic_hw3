@@ -1,0 +1,335 @@
+{
+  "metrics": {
+    "n": 20,
+    "accuracy": 0.0,
+    "avg_tool_calls": 0.0,
+    "invalid_request_pct": 0.0,
+    "invalid_requests": 0,
+    "total_tool_requests": 0,
+    "answered_pct": 100.0,
+    "mean_reward": 0.0,
+    "seconds": 3.2
+  },
+  "episodes": [
+    {
+      "qid": "test00",
+      "question": "In which building is the office of the instructor of Linear Algebra?",
+      "reference": "Cedar Building",
+      "answer": "answer",
+      "correct": false,
+      "tool_calls": 0,
+      "invalid_requests": 0,
+      "reward": 0.0,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "answer(\"answer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test01",
+      "question": "What is the email address of Dr. Emre Sezer?",
+      "reference": "emre.sezer@kvu.edu",
+      "answer": "answer",
+      "correct": false,
+      "tool_calls": 0,
+      "invalid_requests": 0,
+      "reward": 0.0,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "answer(\"answer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test02",
+      "question": "Which agency funds the project 'Smart Grid Scheduling'?",
+      "reference": "Horizon Research Council",
+      "answer": "answer",
+      "correct": false,
+      "tool_calls": 0,
+      "invalid_requests": 0,
+      "reward": 0.0,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "answer(\"answer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test03",
+      "question": "Which department is the leader of the project 'Neural Code Search' in?",
+      "reference": "Mathematics",
+      "answer": "answer",
+      "correct": false,
+      "tool_calls": 0,
+      "invalid_requests": 0,
+      "reward": 0.0,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "answer(\"answer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test04",
+      "question": "Which department does the instructor of Probability Theory belong to?",
+      "reference": "Computer Engineering",
+      "answer": "answer",
+      "correct": false,
+      "tool_calls": 0,
+      "invalid_requests": 0,
+      "reward": 0.0,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "answer(\"answer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test05",
+      "question": "Who teaches Linear Algebra?",
+      "reference": "Mert Aydemir",
+      "answer": "answer",
+      "correct": false,
+      "tool_calls": 0,
+      "invalid_requests": 0,
+      "reward": 0.0,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "answer(\"answer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test06",
+      "question": "Which department is Dr. Emre Sezer in?",
+      "reference": "Mathematics",
+      "answer": "answer",
+      "correct": false,
+      "tool_calls": 0,
+      "invalid_requests": 0,
+      "reward": 0.0,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "answer(\"answer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test07",
+      "question": "Who leads the research project 'Quantum Sensor Arrays'?",
+      "reference": "Defne Akin",
+      "answer": "answer",
+      "correct": false,
+      "tool_calls": 0,
+      "invalid_requests": 0,
+      "reward": 0.0,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "answer(\"answer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test08",
+      "question": "In which building is the office of the instructor of Computer Networks?",
+      "reference": "Meridian Hall",
+      "answer": "answer",
+      "correct": false,
+      "tool_calls": 0,
+      "invalid_requests": 0,
+      "reward": 0.0,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "answer(\"answer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test09",
+      "question": "Which department is the leader of the project 'Smart Grid Scheduling' in?",
+      "reference": "Electrical Engineering",
+      "answer": "answer",
+      "correct": false,
+      "tool_calls": 0,
+      "invalid_requests": 0,
+      "reward": 0.0,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "answer(\"answer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test10",
+      "question": "How many credits is the course Operating Systems?",
+      "reference": "2",
+      "answer": "answer",
+      "correct": false,
+      "tool_calls": 0,
+      "invalid_requests": 0,
+      "reward": 0.0,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "answer(\"answer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test11",
+      "question": "Which department does the instructor of Quantum Mechanics belong to?",
+      "reference": "Molecular Biology",
+      "answer": "answer",
+      "correct": false,
+      "tool_calls": 0,
+      "invalid_requests": 0,
+      "reward": 0.0,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "answer(\"answer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test12",
+      "question": "What is the email address of Dr. Kerem Sahin?",
+      "reference": "kerem.sahin@kvu.edu",
+      "answer": "answer",
+      "correct": false,
+      "tool_calls": 0,
+      "invalid_requests": 0,
+      "reward": 0.0,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "answer(\"answer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test13",
+      "question": "What is the research area of Dr. Defne Erdem?",
+      "reference": "number theory",
+      "answer": "answer",
+      "correct": false,
+      "tool_calls": 0,
+      "invalid_requests": 0,
+      "reward": 0.0,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "answer(\"answer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test14",
+      "question": "How many credits is the course Linear Algebra?",
+      "reference": "6",
+      "answer": "answer",
+      "correct": false,
+      "tool_calls": 0,
+      "invalid_requests": 0,
+      "reward": 0.0,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "answer(\"answer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test15",
+      "question": "Who leads the research project 'Microbiome Signatures'?",
+      "reference": "Defne Erdem",
+      "answer": "answer",
+      "correct": false,
+      "tool_calls": 0,
+      "invalid_requests": 0,
+      "reward": 0.0,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "answer(\"answer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test16",
+      "question": "What is the course code of Linear Algebra?",
+      "reference": "MATH 448",
+      "answer": "answer",
+      "correct": false,
+      "tool_calls": 0,
+      "invalid_requests": 0,
+      "reward": 0.0,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "answer(\"answer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test17",
+      "question": "Which course does Dr. Kaan Akin teach?",
+      "reference": "Operating Systems",
+      "answer": "answer",
+      "correct": false,
+      "tool_calls": 0,
+      "invalid_requests": 0,
+      "reward": 0.0,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "answer(\"answer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test18",
+      "question": "Which course does Dr. Defne Erdem teach?",
+      "reference": "Digital Design",
+      "answer": "answer",
+      "correct": false,
+      "tool_calls": 0,
+      "invalid_requests": 0,
+      "reward": 0.0,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "answer(\"answer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test19",
+      "question": "In which semester is Thermodynamics offered?",
+      "reference": "Fall",
+      "answer": "answer",
+      "correct": false,
+      "tool_calls": 0,
+      "invalid_requests": 0,
+      "reward": 0.0,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "answer(\"answer\")"
+        }
+      ]
+    }
+  ]
+}

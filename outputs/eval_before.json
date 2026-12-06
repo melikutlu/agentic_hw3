@@ -1,0 +1,530 @@
+{
+  "metrics": {
+    "n": 20,
+    "accuracy": 0.3,
+    "avg_tool_calls": 1.95,
+    "invalid_request_pct": 0.0,
+    "invalid_requests": 0,
+    "total_tool_requests": 39,
+    "answered_pct": 100.0,
+    "mean_reward": 0.20249999999999999,
+    "seconds": 15.5
+  },
+  "episodes": [
+    {
+      "qid": "test00",
+      "question": "In which building is the office of the instructor of Linear Algebra?",
+      "reference": "Cedar Building",
+      "answer": "F09",
+      "correct": false,
+      "tool_calls": 2,
+      "invalid_requests": 0,
+      "reward": -0.1,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "search(\"Linear Algebra\")",
+          "tool_result": "C05 | Course: MATH 448 Linear Algebra",
+          "valid": true
+        },
+        {
+          "assistant": "read_record(\"C05\")",
+          "tool_result": "{\"id\": \"C05\", \"type\": \"course\", \"title\": \"Linear Algebra\", \"code\": \"MATH 448\", \"credits\": 6, \"semester\": \"Spring\", \"instructor_id\": \"F09\"}",
+          "valid": true
+        },
+        {
+          "assistant": "answer(\"F09\")"
+        }
+      ]
+    },
+    {
+      "qid": "test01",
+      "question": "What is the email address of Dr. Emre Sezer?",
+      "reference": "emre.sezer@kvu.edu",
+      "answer": "Dr. Emre Sezer",
+      "correct": false,
+      "tool_calls": 1,
+      "invalid_requests": 0,
+      "reward": -0.05,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "search(\"Dr. Emre Sezer\")",
+          "tool_result": "F07 | Faculty member: Dr. Emre Sezer\nF10 | Faculty member: Dr. Emre Bulut",
+          "valid": true
+        },
+        {
+          "assistant": "answer(\"Dr. Emre Sezer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test02",
+      "question": "Which agency funds the project 'Smart Grid Scheduling'?",
+      "reference": "Horizon Research Council",
+      "answer": "Horizon Research Council",
+      "correct": true,
+      "tool_calls": 2,
+      "invalid_requests": 0,
+      "reward": 0.9,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "search(\"Smart Grid Scheduling\")",
+          "tool_result": "P01 | Research project: Smart Grid Scheduling",
+          "valid": true
+        },
+        {
+          "assistant": "read_record(\"P01\")",
+          "tool_result": "{\"id\": \"P01\", \"type\": \"project\", \"title\": \"Smart Grid Scheduling\", \"lead_id\": \"F03\", \"funding_agency\": \"Horizon Research Council\", \"start_year\": 2024, \"budget_usd\": 465000}",
+          "valid": true
+        },
+        {
+          "assistant": "answer(\"Horizon Research Council\")"
+        }
+      ]
+    },
+    {
+      "qid": "test03",
+      "question": "Which department is the leader of the project 'Neural Code Search' in?",
+      "reference": "Mathematics",
+      "answer": "Open Health Institute",
+      "correct": false,
+      "tool_calls": 2,
+      "invalid_requests": 0,
+      "reward": -0.1,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "search(\"Neural Code Search\")",
+          "tool_result": "P04 | Research project: Neural Code Search",
+          "valid": true
+        },
+        {
+          "assistant": "read_record(\"P04\")",
+          "tool_result": "{\"id\": \"P04\", \"type\": \"project\", \"title\": \"Neural Code Search\", \"lead_id\": \"F07\", \"funding_agency\": \"Open Health Institute\", \"start_year\": 2022, \"budget_usd\": 335000}",
+          "valid": true
+        },
+        {
+          "assistant": "answer(\"Open Health Institute\")"
+        }
+      ]
+    },
+    {
+      "qid": "test04",
+      "question": "Which department does the instructor of Probability Theory belong to?",
+      "reference": "Computer Engineering",
+      "answer": "Computer Engineering",
+      "correct": true,
+      "tool_calls": 3,
+      "invalid_requests": 0,
+      "reward": 0.85,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "search(\"Probability Theory\")",
+          "tool_result": "C10 | Course: MATH 107 Probability Theory\nF01 | Faculty member: Dr. Defne Erdem\nF05 | Faculty member: Dr. Kerem Gunes\nF09 | Faculty member: Dr. Mert Aydemir\nF10 | Faculty member: Dr. Emre Bulut",
+          "valid": true
+        },
+        {
+          "assistant": "read_record(\"C10\")",
+          "tool_result": "{\"id\": \"C10\", \"type\": \"course\", \"title\": \"Probability Theory\", \"code\": \"MATH 107\", \"credits\": 2, \"semester\": \"Fall\", \"instructor_id\": \"F08\"}",
+          "valid": true
+        },
+        {
+          "assistant": "read_record(\"F08\")",
+          "tool_result": "{\"id\": \"F08\", \"type\": \"faculty\", \"name\": \"Dr. Kerem Sahin\", \"title\": \"Professor\", \"department\": \"Computer Engineering\", \"office\": \"Meridian Hall 332\", \"email\": \"kerem.sahin@kvu.edu\", \"research_area\": \"computer vision\", \"teaches_course_id\": \"C10\"}",
+          "valid": true
+        },
+        {
+          "assistant": "answer(\"Computer Engineering\")"
+        }
+      ]
+    },
+    {
+      "qid": "test05",
+      "question": "Who teaches Linear Algebra?",
+      "reference": "Mert Aydemir",
+      "answer": "Professor",
+      "correct": false,
+      "tool_calls": 2,
+      "invalid_requests": 0,
+      "reward": -0.1,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "search(\"Linear Algebra\")",
+          "tool_result": "C05 | Course: MATH 448 Linear Algebra",
+          "valid": true
+        },
+        {
+          "assistant": "read_record(\"C05\")",
+          "tool_result": "{\"id\": \"C05\", \"type\": \"course\", \"title\": \"Linear Algebra\", \"code\": \"MATH 448\", \"credits\": 6, \"semester\": \"Spring\", \"instructor_id\": \"F09\"}",
+          "valid": true
+        },
+        {
+          "assistant": "answer(\"Professor\")"
+        }
+      ]
+    },
+    {
+      "qid": "test06",
+      "question": "Which department is Dr. Emre Sezer in?",
+      "reference": "Mathematics",
+      "answer": "Dr. Emre Sezer",
+      "correct": false,
+      "tool_calls": 1,
+      "invalid_requests": 0,
+      "reward": -0.05,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "search(\"Dr. Emre Sezer\")",
+          "tool_result": "F07 | Faculty member: Dr. Emre Sezer\nF10 | Faculty member: Dr. Emre Bulut",
+          "valid": true
+        },
+        {
+          "assistant": "answer(\"Dr. Emre Sezer\")"
+        }
+      ]
+    },
+    {
+      "qid": "test07",
+      "question": "Who leads the research project 'Quantum Sensor Arrays'?",
+      "reference": "Defne Akin",
+      "answer": "Open Health Institute",
+      "correct": false,
+      "tool_calls": 2,
+      "invalid_requests": 0,
+      "reward": -0.1,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "search(\"Quantum Sensor Arrays\")",
+          "tool_result": "P05 | Research project: Quantum Sensor Arrays\nC02 | Course: PHYS 336 Quantum Mechanics",
+          "valid": true
+        },
+        {
+          "assistant": "read_record(\"P05\")",
+          "tool_result": "{\"id\": \"P05\", \"type\": \"project\", \"title\": \"Quantum Sensor Arrays\", \"lead_id\": \"F04\", \"funding_agency\": \"Open Health Institute\", \"start_year\": 2024, \"budget_usd\": 170000}",
+          "valid": true
+        },
+        {
+          "assistant": "answer(\"Open Health Institute\")"
+        }
+      ]
+    },
+    {
+      "qid": "test08",
+      "question": "In which building is the office of the instructor of Computer Networks?",
+      "reference": "Meridian Hall",
+      "answer": "Computer Engineering",
+      "correct": false,
+      "tool_calls": 2,
+      "invalid_requests": 0,
+      "reward": -0.1,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "search(\"Computer Networks\")",
+          "tool_result": "C01 | Course: CMPE 221 Computer Networks\nF08 | Faculty member: Dr. Kerem Sahin",
+          "valid": true
+        },
+        {
+          "assistant": "read_record(\"F08\")",
+          "tool_result": "{\"id\": \"F08\", \"type\": \"faculty\", \"name\": \"Dr. Kerem Sahin\", \"title\": \"Professor\", \"department\": \"Computer Engineering\", \"office\": \"Meridian Hall 332\", \"email\": \"kerem.sahin@kvu.edu\", \"research_area\": \"computer vision\", \"teaches_course_id\": \"C10\"}",
+          "valid": true
+        },
+        {
+          "assistant": "answer(\"Computer Engineering\")"
+        }
+      ]
+    },
+    {
+      "qid": "test09",
+      "question": "Which department is the leader of the project 'Smart Grid Scheduling' in?",
+      "reference": "Electrical Engineering",
+      "answer": "Horizon Research Council",
+      "correct": false,
+      "tool_calls": 2,
+      "invalid_requests": 0,
+      "reward": -0.1,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "search(\"Smart Grid Scheduling\")",
+          "tool_result": "P01 | Research project: Smart Grid Scheduling",
+          "valid": true
+        },
+        {
+          "assistant": "read_record(\"P01\")",
+          "tool_result": "{\"id\": \"P01\", \"type\": \"project\", \"title\": \"Smart Grid Scheduling\", \"lead_id\": \"F03\", \"funding_agency\": \"Horizon Research Council\", \"start_year\": 2024, \"budget_usd\": 465000}",
+          "valid": true
+        },
+        {
+          "assistant": "answer(\"Horizon Research Council\")"
+        }
+      ]
+    },
+    {
+      "qid": "test10",
+      "question": "How many credits is the course Operating Systems?",
+      "reference": "2",
+      "answer": "Computer Science",
+      "correct": false,
+      "tool_calls": 2,
+      "invalid_requests": 0,
+      "reward": -0.1,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "search(\"Operating Systems\")",
+          "tool_result": "C08 | Course: CMPE 319 Operating Systems",
+          "valid": true
+        },
+        {
+          "assistant": "read_record(\"C08\")",
+          "tool_result": "{\"id\": \"C08\", \"type\": \"course\", \"title\": \"Operating Systems\", \"code\": \"CMPE 319\", \"credits\": 2, \"semester\": \"Fall\", \"instructor_id\": \"F03\"}",
+          "valid": true
+        },
+        {
+          "assistant": "answer(\"Computer Science\")"
+        }
+      ]
+    },
+    {
+      "qid": "test11",
+      "question": "Which department does the instructor of Quantum Mechanics belong to?",
+      "reference": "Molecular Biology",
+      "answer": "Molecular Biology",
+      "correct": true,
+      "tool_calls": 3,
+      "invalid_requests": 0,
+      "reward": 0.85,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "search(\"Quantum Mechanics\")",
+          "tool_result": "C02 | Course: PHYS 336 Quantum Mechanics\nP05 | Research project: Quantum Sensor Arrays",
+          "valid": true
+        },
+        {
+          "assistant": "read_record(\"C02\")",
+          "tool_result": "{\"id\": \"C02\", \"type\": \"course\", \"title\": \"Quantum Mechanics\", \"code\": \"PHYS 336\", \"credits\": 4, \"semester\": \"Fall\", \"instructor_id\": \"F02\"}",
+          "valid": true
+        },
+        {
+          "assistant": "read_record(\"F02\")",
+          "tool_result": "{\"id\": \"F02\", \"type\": \"faculty\", \"name\": \"Dr. Arda Tekin\", \"title\": \"Assistant Professor\", \"department\": \"Molecular Biology\", \"office\": \"Granite Hall 325\", \"email\": \"arda.tekin@kvu.edu\", \"research_area\": \"supply chain optimization\", \"teaches_course_id\": \"C02\"}",
+          "valid": true
+        },
+        {
+          "assistant": "answer(\"Molecular Biology\")"
+        }
+      ]
+    },
+    {
+      "qid": "test12",
+      "question": "What is the email address of Dr. Kerem Sahin?",
+      "reference": "kerem.sahin@kvu.edu",
+      "answer": "Dr. Kerem Sahin",
+      "correct": false,
+      "tool_calls": 1,
+      "invalid_requests": 0,
+      "reward": -0.05,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "search(\"Dr. Kerem Sahin\")",
+          "tool_result": "F08 | Faculty member: Dr. Kerem Sahin\nF05 | Faculty member: Dr. Kerem Gunes",
+          "valid": true
+        },
+        {
+          "assistant": "answer(\"Dr. Kerem Sahin\")"
+        }
+      ]
+    },
+    {
+      "qid": "test13",
+      "question": "What is the research area of Dr. Defne Erdem?",
+      "reference": "number theory",
+      "answer": "number theory",
+      "correct": true,
+      "tool_calls": 2,
+      "invalid_requests": 0,
+      "reward": 0.9,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "search(\"Dr. Defne Erdem\")",
+          "tool_result": "F01 | Faculty member: Dr. Defne Erdem\nF04 | Faculty member: Dr. Defne Akin\nF06 | Faculty member: Dr. Defne Bulut",
+          "valid": true
+        },
+        {
+          "assistant": "read_record(\"F01\")",
+          "tool_result": "{\"id\": \"F01\", \"type\": \"faculty\", \"name\": \"Dr. Defne Erdem\", \"title\": \"Assistant Professor\", \"department\": \"Physics\", \"office\": \"Juniper Building 131\", \"email\": \"defne.erdem@kvu.edu\", \"research_area\": \"number theory\", \"teaches_course_id\": \"C09\"}",
+          "valid": true
+        },
+        {
+          "assistant": "answer(\"number theory\")"
+        }
+      ]
+    },
+    {
+      "qid": "test14",
+      "question": "How many credits is the course Linear Algebra?",
+      "reference": "6",
+      "answer": "6",
+      "correct": true,
+      "tool_calls": 2,
+      "invalid_requests": 0,
+      "reward": 0.9,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "search(\"Linear Algebra\")",
+          "tool_result": "C05 | Course: MATH 448 Linear Algebra",
+          "valid": true
+        },
+        {
+          "assistant": "read_record(\"C05\")",
+          "tool_result": "{\"id\": \"C05\", \"type\": \"course\", \"title\": \"Linear Algebra\", \"code\": \"MATH 448\", \"credits\": 6, \"semester\": \"Spring\", \"instructor_id\": \"F09\"}",
+          "valid": true
+        },
+        {
+          "assistant": "answer(\"6\")"
+        }
+      ]
+    },
+    {
+      "qid": "test15",
+      "question": "Who leads the research project 'Microbiome Signatures'?",
+      "reference": "Defne Erdem",
+      "answer": "Open Health Institute",
+      "correct": false,
+      "tool_calls": 2,
+      "invalid_requests": 0,
+      "reward": -0.1,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "search(\"Microbiome Signatures\")",
+          "tool_result": "P03 | Research project: Microbiome Signatures",
+          "valid": true
+        },
+        {
+          "assistant": "read_record(\"P03\")",
+          "tool_result": "{\"id\": \"P03\", \"type\": \"project\", \"title\": \"Microbiome Signatures\", \"lead_id\": \"F01\", \"funding_agency\": \"Open Health Institute\", \"start_year\": 2019, \"budget_usd\": 360000}",
+          "valid": true
+        },
+        {
+          "assistant": "answer(\"Open Health Institute\")"
+        }
+      ]
+    },
+    {
+      "qid": "test16",
+      "question": "What is the course code of Linear Algebra?",
+      "reference": "MATH 448",
+      "answer": "Mathematics",
+      "correct": false,
+      "tool_calls": 2,
+      "invalid_requests": 0,
+      "reward": -0.1,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "search(\"Linear Algebra\")",
+          "tool_result": "C05 | Course: MATH 448 Linear Algebra",
+          "valid": true
+        },
+        {
+          "assistant": "read_record(\"C05\")",
+          "tool_result": "{\"id\": \"C05\", \"type\": \"course\", \"title\": \"Linear Algebra\", \"code\": \"MATH 448\", \"credits\": 6, \"semester\": \"Spring\", \"instructor_id\": \"F09\"}",
+          "valid": true
+        },
+        {
+          "assistant": "answer(\"Mathematics\")"
+        }
+      ]
+    },
+    {
+      "qid": "test17",
+      "question": "Which course does Dr. Kaan Akin teach?",
+      "reference": "Operating Systems",
+      "answer": "Electrical Engineering",
+      "correct": false,
+      "tool_calls": 2,
+      "invalid_requests": 0,
+      "reward": -0.1,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "search(\"Kaan Akin\")",
+          "tool_result": "F03 | Faculty member: Dr. Kaan Akin\nF04 | Faculty member: Dr. Defne Akin",
+          "valid": true
+        },
+        {
+          "assistant": "read_record(\"F03\")",
+          "tool_result": "{\"id\": \"F03\", \"type\": \"faculty\", \"name\": \"Dr. Kaan Akin\", \"title\": \"Professor\", \"department\": \"Electrical Engineering\", \"office\": \"Meridian Hall 231\", \"email\": \"kaan.akin@kvu.edu\", \"research_area\": \"robotics\", \"teaches_course_id\": \"C08\"}",
+          "valid": true
+        },
+        {
+          "assistant": "answer(\"Electrical Engineering\")"
+        }
+      ]
+    },
+    {
+      "qid": "test18",
+      "question": "Which course does Dr. Defne Erdem teach?",
+      "reference": "Digital Design",
+      "answer": "Physics",
+      "correct": false,
+      "tool_calls": 2,
+      "invalid_requests": 0,
+      "reward": -0.1,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "search(\"Dr. Defne Erdem\")",
+          "tool_result": "F01 | Faculty member: Dr. Defne Erdem\nF04 | Faculty member: Dr. Defne Akin\nF06 | Faculty member: Dr. Defne Bulut",
+          "valid": true
+        },
+        {
+          "assistant": "read_record(\"F01\")",
+          "tool_result": "{\"id\": \"F01\", \"type\": \"faculty\", \"name\": \"Dr. Defne Erdem\", \"title\": \"Assistant Professor\", \"department\": \"Physics\", \"office\": \"Juniper Building 131\", \"email\": \"defne.erdem@kvu.edu\", \"research_area\": \"number theory\", \"teaches_course_id\": \"C09\"}",
+          "valid": true
+        },
+        {
+          "assistant": "answer(\"Physics\")"
+        }
+      ]
+    },
+    {
+      "qid": "test19",
+      "question": "In which semester is Thermodynamics offered?",
+      "reference": "Fall",
+      "answer": "Fall",
+      "correct": true,
+      "tool_calls": 2,
+      "invalid_requests": 0,
+      "reward": 0.9,
+      "end_reason": "answered",
+      "turns": [
+        {
+          "assistant": "search(\"Thermodynamics\")",
+          "tool_result": "C03 | Course: PHYS 334 Thermodynamics",
+          "valid": true
+        },
+        {
+          "assistant": "read_record(\"C03\")",
+          "tool_result": "{\"id\": \"C03\", \"type\": \"course\", \"title\": \"Thermodynamics\", \"code\": \"PHYS 334\", \"credits\": 3, \"semester\": \"Fall\", \"instructor_id\": \"F05\"}",
+          "valid": true
+        },
+        {
+          "assistant": "answer(\"Fall\")"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "faculty": [
+    {
+      "id": "F01",
+      "type": "faculty",
+      "name": "Dr. Defne Erdem",
+      "title": "Assistant Professor",
+      "department": "Physics",
+      "office": "Juniper Building 131",
+      "email": "defne.erdem@kvu.edu",
+      "research_area": "number theory",
+      "teaches_course_id": "C09"
+    },
+    {
+      "id": "F02",
+      "type": "faculty",
+      "name": "Dr. Arda Tekin",
+      "title": "Assistant Professor",
+      "department": "Molecular Biology",
+      "office": "Granite Hall 325",
+      "email": "arda.tekin@kvu.edu",
+      "research_area": "supply chain optimization",
+      "teaches_course_id": "C02"
+    },
+    {
+      "id": "F03",
+      "type": "faculty",
+      "name": "Dr. Kaan Akin",
+      "title": "Professor",
+      "department": "Electrical Engineering",
+      "office": "Meridian Hall 231",
+      "email": "kaan.akin@kvu.edu",
+      "research_area": "robotics",
+      "teaches_course_id": "C08"
+    },
+    {
+      "id": "F04",
+      "type": "faculty",
+      "name": "Dr. Defne Akin",
+      "title": "Associate Professor",
+      "department": "Electrical Engineering",
+      "office": "Meridian Hall 116",
+      "email": "defne.akin@kvu.edu",
+      "research_area": "climate modeling",
+      "teaches_course_id": "C01"
+    },
+    {
+      "id": "F05",
+      "type": "faculty",
+      "name": "Dr. Kerem Gunes",
+      "title": "Professor",
+      "department": "Industrial Engineering",
+      "office": "Aurora Hall 317",
+      "email": "kerem.gunes@kvu.edu",
+      "research_area": "number theory",
+      "teaches_course_id": "C03"
+    },
+    {
+      "id": "F06",
+      "type": "faculty",
+      "name": "Dr. Defne Bulut",
+      "title": "Associate Professor",
+      "department": "Industrial Engineering",
+      "office": "Meridian Hall 134",
+      "email": "defne.bulut@kvu.edu",
+      "research_area": "natural language processing",
+      "teaches_course_id": "C06"
+    },
+    {
+      "id": "F07",
+      "type": "faculty",
+      "name": "Dr. Emre Sezer",
+      "title": "Assistant Professor",
+      "department": "Mathematics",
+      "office": "Juniper Building 428",
+      "email": "emre.sezer@kvu.edu",
+      "research_area": "bioinformatics",
+      "teaches_course_id": "C07"
+    },
+    {
+      "id": "F08",
+      "type": "faculty",
+      "name": "Dr. Kerem Sahin",
+      "title": "Professor",
+      "department": "Computer Engineering",
+      "office": "Meridian Hall 332",
+      "email": "kerem.sahin@kvu.edu",
+      "research_area": "computer vision",
+      "teaches_course_id": "C10"
+    },
+    {
+      "id": "F09",
+      "type": "faculty",
+      "name": "Dr. Mert Aydemir",
+      "title": "Associate Professor",
+      "department": "Electrical Engineering",
+      "office": "Cedar Building 416",
+      "email": "mert.aydemir@kvu.edu",
+      "research_area": "control theory",
+      "teaches_course_id": "C05"
+    },
+    {
+      "id": "F10",
+      "type": "faculty",
+      "name": "Dr. Emre Bulut",
+      "title": "Professor",
+      "department": "Electrical Engineering",
+      "office": "Cedar Building 226",
+      "email": "emre.bulut@kvu.edu",
+      "research_area": "number theory",
+      "teaches_course_id": "C04"
+    }
+  ],
+  "courses": [
+    {
+      "id": "C01",
+      "type": "course",
+      "title": "Computer Networks",
+      "code": "CMPE 221",
+      "credits": 6,
+      "semester": "Fall",
+      "instructor_id": "F04"
+    },
+    {
+      "id": "C02",
+      "type": "course",
+      "title": "Quantum Mechanics",
+      "code": "PHYS 336",
+      "credits": 4,
+      "semester": "Fall",
+      "instructor_id": "F02"
+    },
+    {
+      "id": "C03",
+      "type": "course",
+      "title": "Thermodynamics",
+      "code": "PHYS 334",
+      "credits": 3,
+      "semester": "Fall",
+      "instructor_id": "F05"
+    },
+    {
+      "id": "C04",
+      "type": "course",
+      "title": "Stochastic Processes",
+      "code": "IE 163",
+      "credits": 2,
+      "semester": "Fall",
+      "instructor_id": "F10"
+    },
+    {
+      "id": "C05",
+      "type": "course",
+      "title": "Linear Algebra",
+      "code": "MATH 448",
+      "credits": 6,
+      "semester": "Spring",
+      "instructor_id": "F09"
+    },
+    {
+      "id": "C06",
+      "type": "course",
+      "title": "Data Structures",
+      "code": "CMPE 322",
+      "credits": 6,
+      "semester": "Fall",
+      "instructor_id": "F06"
+    },
+    {
+      "id": "C07",
+      "type": "course",
+      "title": "Machine Learning",
+      "code": "CMPE 268",
+      "credits": 3,
+      "semester": "Fall",
+      "instructor_id": "F07"
+    },
+    {
+      "id": "C08",
+      "type": "course",
+      "title": "Operating Systems",
+      "code": "CMPE 319",
+      "credits": 2,
+      "semester": "Fall",
+      "instructor_id": "F03"
+    },
+    {
+      "id": "C09",
+      "type": "course",
+      "title": "Digital Design",
+      "code": "EE 432",
+      "credits": 6,
+      "semester": "Fall",
+      "instructor_id": "F01"
+    },
+    {
+      "id": "C10",
+      "type": "course",
+      "title": "Probability Theory",
+      "code": "MATH 107",
+      "credits": 2,
+      "semester": "Fall",
+      "instructor_id": "F08"
+    }
+  ],
+  "projects": [
+    {
+      "id": "P01",
+      "type": "project",
+      "title": "Smart Grid Scheduling",
+      "lead_id": "F03",
+      "funding_agency": "Horizon Research Council",
+      "start_year": 2024,
+      "budget_usd": 465000
+    },
+    {
+      "id": "P02",
+      "type": "project",
+      "title": "Low-Power Edge Vision",
+      "lead_id": "F06",
+      "funding_agency": "Green Future Agency",
+      "start_year": 2023,
+      "budget_usd": 205000
+    },
+    {
+      "id": "P03",
+      "type": "project",
+      "title": "Microbiome Signatures",
+      "lead_id": "F01",
+      "funding_agency": "Open Health Institute",
+      "start_year": 2019,
+      "budget_usd": 360000
+    },
+    {
+      "id": "P04",
+      "type": "project",
+      "title": "Neural Code Search",
+      "lead_id": "F07",
+      "funding_agency": "Open Health Institute",
+      "start_year": 2022,
+      "budget_usd": 335000
+    },
+    {
+      "id": "P05",
+      "type": "project",
+      "title": "Quantum Sensor Arrays",
+      "lead_id": "F04",
+      "funding_agency": "Open Health Institute",
+      "start_year": 2024,
+      "budget_usd": 170000
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "train": [
+    {
+      "template": "faculty_course",
+      "question": "Which course does Dr. Arda Tekin teach?",
+      "answer": "Quantum Mechanics",
+      "min_tool_calls": 3,
+      "qid": "train00"
+    },
+    {
+      "template": "course_instructor_building",
+      "question": "In which building is the office of the instructor of Stochastic Processes?",
+      "answer": "Cedar Building",
+      "min_tool_calls": 3,
+      "qid": "train01"
+    },
+    {
+      "template": "faculty_dept",
+      "question": "Which department is Dr. Mert Aydemir in?",
+      "answer": "Electrical Engineering",
+      "min_tool_calls": 2,
+      "qid": "train02"
+    },
+    {
+      "template": "course_credits",
+      "question": "How many credits is the course Quantum Mechanics?",
+      "answer": "4",
+      "min_tool_calls": 2,
+      "qid": "train03"
+    },
+    {
+      "template": "course_instructor",
+      "question": "Who teaches Digital Design?",
+      "answer": "Defne Erdem",
+      "min_tool_calls": 3,
+      "qid": "train04"
+    },
+    {
+      "template": "course_instructor_building",
+      "question": "In which building is the office of the instructor of Operating Systems?",
+      "answer": "Meridian Hall",
+      "min_tool_calls": 3,
+      "qid": "train05"
+    },
+    {
+      "template": "course_instructor_dept",
+      "question": "Which department does the instructor of Operating Systems belong to?",
+      "answer": "Electrical Engineering",
+      "min_tool_calls": 3,
+      "qid": "train06"
+    },
+    {
+      "template": "course_semester",
+      "question": "In which semester is Probability Theory offered?",
+      "answer": "Fall",
+      "min_tool_calls": 2,
+      "qid": "train07"
+    },
+    {
+      "template": "faculty_area",
+      "question": "What is the research area of Dr. Kaan Akin?",
+      "answer": "robotics",
+      "min_tool_calls": 2,
+      "qid": "train08"
+    },
+    {
+      "template": "course_instructor_building",
+      "question": "In which building is the office of the instructor of Thermodynamics?",
+      "answer": "Aurora Hall",
+      "min_tool_calls": 3,
+      "qid": "train09"
+    },
+    {
+      "template": "faculty_dept",
+      "question": "Which department is Dr. Arda Tekin in?",
+      "answer": "Molecular Biology",
+      "min_tool_calls": 2,
+      "qid": "train10"
+    },
+    {
+      "template": "faculty_dept",
+      "question": "Which department is Dr. Kaan Akin in?",
+      "answer": "Electrical Engineering",
+      "min_tool_calls": 2,
+      "qid": "train11"
+    },
+    {
+      "template": "course_credits",
+      "question": "How many credits is the course Stochastic Processes?",
+      "answer": "2",
+      "min_tool_calls": 2,
+      "qid": "train12"
+    },
+    {
+      "template": "faculty_course",
+      "question": "Which course does Dr. Defne Bulut teach?",
+      "answer": "Data Structures",
+      "min_tool_calls": 3,
+      "qid": "train13"
+    },
+    {
+      "template": "faculty_course",
+      "question": "Which course does Dr. Mert Aydemir teach?",
+      "answer": "Linear Algebra",
+      "min_tool_calls": 3,
+      "qid": "train14"
+    },
+    {
+      "template": "course_instructor_building",
+      "question": "In which building is the office of the instructor of Probability Theory?",
+      "answer": "Meridian Hall",
+      "min_tool_calls": 3,
+      "qid": "train15"
+    },
+    {
+      "template": "project_agency",
+      "question": "Which agency funds the project 'Neural Code Search'?",
+      "answer": "Open Health Institute",
+      "min_tool_calls": 2,
+      "qid": "train16"
+    },
+    {
+      "template": "course_instructor_building",
+      "question": "In which building is the office of the instructor of Quantum Mechanics?",
+      "answer": "Granite Hall",
+      "min_tool_calls": 3,
+      "qid": "train17"
+    },
+    {
+      "template": "project_agency",
+      "question": "Which agency funds the project 'Low-Power Edge Vision'?",
+      "answer": "Green Future Agency",
+      "min_tool_calls": 2,
+      "qid": "train18"
+    },
+    {
+      "template": "course_semester",
+      "question": "In which semester is Data Structures offered?",
+      "answer": "Fall",
+      "min_tool_calls": 2,
+      "qid": "train19"
+    },
+    {
+      "template": "faculty_email",
+      "question": "What is the email address of Dr. Defne Bulut?",
+      "answer": "defne.bulut@kvu.edu",
+      "min_tool_calls": 2,
+      "qid": "train20"
+    },
+    {
+      "template": "project_lead_dept",
+      "question": "Which department is the leader of the project 'Quantum Sensor Arrays' in?",
+      "answer": "Electrical Engineering",
+      "min_tool_calls": 3,
+      "qid": "train21"
+    },
+    {
+      "template": "course_credits",
+      "question": "How many credits is the course Thermodynamics?",
+      "answer": "3",
+      "min_tool_calls": 2,
+      "qid": "train22"
+    },
+    {
+      "template": "course_instructor",
+      "question": "Who teaches Computer Networks?",
+      "answer": "Defne Akin",
+      "min_tool_calls": 3,
+      "qid": "train23"
+    },
+    {
+      "template": "faculty_course",
+      "question": "Which course does Dr. Emre Sezer teach?",
+      "answer": "Machine Learning",
+      "min_tool_calls": 3,
+      "qid": "train24"
+    },
+    {
+      "template": "faculty_email",
+      "question": "What is the email address of Dr. Mert Aydemir?",
+      "answer": "mert.aydemir@kvu.edu",
+      "min_tool_calls": 2,
+      "qid": "train25"
+    },
+    {
+      "template": "course_instructor_dept",
+      "question": "Which department does the instructor of Linear Algebra belong to?",
+      "answer": "Electrical Engineering",
+      "min_tool_calls": 3,
+      "qid": "train26"
+    },
+    {
+      "template": "course_semester",
+      "question": "In which semester is Quantum Mechanics offered?",
+      "answer": "Fall",
+      "min_tool_calls": 2,
+      "qid": "train27"
+    },
+    {
+      "template": "course_code",
+      "question": "What is the course code of Data Structures?",
+      "answer": "CMPE 322",
+      "min_tool_calls": 1,
+      "qid": "train28"
+    },
+    {
+      "template": "course_credits",
+      "question": "How many credits is the course Probability Theory?",
+      "answer": "2",
+      "min_tool_calls": 2,
+      "qid": "train29"
+    }
+  ],
+  "test": [
+    {
+      "template": "course_instructor_building",
+      "question": "In which building is the office of the instructor of Linear Algebra?",
+      "answer": "Cedar Building",
+      "min_tool_calls": 3,
+      "qid": "test00"
+    },
+    {
+      "template": "faculty_email",
+      "question": "What is the email address of Dr. Emre Sezer?",
+      "answer": "emre.sezer@kvu.edu",
+      "min_tool_calls": 2,
+      "qid": "test01"
+    },
+    {
+      "template": "project_agency",
+      "question": "Which agency funds the project 'Smart Grid Scheduling'?",
+      "answer": "Horizon Research Council",
+      "min_tool_calls": 2,
+      "qid": "test02"
+    },
+    {
+      "template": "project_lead_dept",
+      "question": "Which department is the leader of the project 'Neural Code Search' in?",
+      "answer": "Mathematics",
+      "min_tool_calls": 3,
+      "qid": "test03"
+    },
+    {
+      "template": "course_instructor_dept",
+      "question": "Which department does the instructor of Probability Theory belong to?",
+      "answer": "Computer Engineering",
+      "min_tool_calls": 3,
+      "qid": "test04"
+    },
+    {
+      "template": "course_instructor",
+      "question": "Who teaches Linear Algebra?",
+      "answer": "Mert Aydemir",
+      "min_tool_calls": 3,
+      "qid": "test05"
+    },
+    {
+      "template": "faculty_dept",
+      "question": "Which department is Dr. Emre Sezer in?",
+      "answer": "Mathematics",
+      "min_tool_calls": 2,
+      "qid": "test06"
+    },
+    {
+      "template": "project_lead",
+      "question": "Who leads the research project 'Quantum Sensor Arrays'?",
+      "answer": "Defne Akin",
+      "min_tool_calls": 3,
+      "qid": "test07"
+    },
+    {
+      "template": "course_instructor_building",
+      "question": "In which building is the office of the instructor of Computer Networks?",
+      "answer": "Meridian Hall",
+      "min_tool_calls": 3,
+      "qid": "test08"
+    },
+    {
+      "template": "project_lead_dept",
+      "question": "Which department is the leader of the project 'Smart Grid Scheduling' in?",
+      "answer": "Electrical Engineering",
+      "min_tool_calls": 3,
+      "qid": "test09"
+    },
+    {
+      "template": "course_credits",
+      "question": "How many credits is the course Operating Systems?",
+      "answer": "2",
+      "min_tool_calls": 2,
+      "qid": "test10"
+    },
+    {
+      "template": "course_instructor_dept",
+      "question": "Which department does the instructor of Quantum Mechanics belong to?",
+      "answer": "Molecular Biology",
+      "min_tool_calls": 3,
+      "qid": "test11"
+    },
+    {
+      "template": "faculty_email",
+      "question": "What is the email address of Dr. Kerem Sahin?",
+      "answer": "kerem.sahin@kvu.edu",
+      "min_tool_calls": 2,
+      "qid": "test12"
+    },
+    {
+      "template": "faculty_area",
+      "question": "What is the research area of Dr. Defne Erdem?",
+      "answer": "number theory",
+      "min_tool_calls": 2,
+      "qid": "test13"
+    },
+    {
+      "template": "course_credits",
+      "question": "How many credits is the course Linear Algebra?",
+      "answer": "6",
+      "min_tool_calls": 2,
+      "qid": "test14"
+    },
+    {
+      "template": "project_lead",
+      "question": "Who leads the research project 'Microbiome Signatures'?",
+      "answer": "Defne Erdem",
+      "min_tool_calls": 3,
+      "qid": "test15"
+    },
+    {
+      "template": "course_code",
+      "question": "What is the course code of Linear Algebra?",
+      "answer": "MATH 448",
+      "min_tool_calls": 1,
+      "qid": "test16"
+    },
+    {
+      "template": "faculty_course",
+      "question": "Which course does Dr. Kaan Akin teach?",
+      "answer": "Operating Systems",
+      "min_tool_calls": 3,
+      "qid": "test17"
+    },
+    {
+      "template": "faculty_course",
+      "question": "Which course does Dr. Defne Erdem teach?",
+      "answer": "Digital Design",
+      "min_tool_calls": 3,
+      "qid": "test18"
+    },
+    {
+      "template": "course_semester",
+      "question": "In which semester is Thermodynamics offered?",
+      "answer": "Fall",
+      "min_tool_calls": 2,
+      "qid": "test19"
+    }
+  ]
+}

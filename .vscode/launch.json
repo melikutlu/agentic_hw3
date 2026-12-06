@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Assignment 3 - quick test (3 updates)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/assignment3.py",
+      "args": ["--quick", "--out", "outputs_quick"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Assignment 3 - FULL run (100 updates)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/assignment3.py",
+      "args": [],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}
